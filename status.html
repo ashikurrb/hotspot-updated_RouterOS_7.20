@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <title>Status - ThoughtHub HQ</title>
+    <style>
+        :root {
+            --brand-accent: #ff0000; 
+            --bg-dark: #0a0a0b;
+            --card-bg: #161618;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --status-green: #00ff88;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background: radial-gradient(circle at 85% 20%, #251010 0%, #0a0a0b 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: auto;
+            border-radius: 20%;
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-name span {
+            color: var(--brand-accent);
+        }
+
+        .status-card {
+            background: var(--card-bg);
+            padding: 25px 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .welcome-msg {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-msg h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .welcome-msg .user-highlight {
+            color: var(--status-green);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 12px 0;
+            font-size: 14px;
+        }
+
+        td:first-child {
+            color: var(--text-muted);
+        }
+
+        td:last-child {
+            text-align: right;
+            color: var(--text-main);
+            font-family: 'Consolas', monospace;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            height: 52px;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid #333;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        input[type="submit"]:hover {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: var(--brand-accent);
+            color: white;
+        }
+
+        .page-footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .page-footer a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        a { color: var(--brand-accent); text-decoration: none; }
+    </style>
+
+    <script>
+    $(if advert-pending == 'yes')
+        var popup = '';
+        function focusAdvert() {
+            if (window.focus) popup.focus();
+        }
+        function openAdvert() {
+            popup = open('$(link-advert)', 'hotspot_advert', '');
+            setTimeout("focusAdvert()", 1000);
+        }
+    $(endif)
+        function openLogout() {
+            if (window.name != 'hotspot_status') return true;
+            open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+            window.close();
+            return false;
+        }
+    </script>
+</head>
+
+<body $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+
+<div class="container">
+    <div class="brand-header">
+        <img src="img/th-logo.png" class="logo-img" alt="ThoughtHub">
+        <div class="brand-name">ThoughtHub <span>HQ</span></div>
+    </div>
+
+    <div class="status-card">
+        <div class="welcome-msg">
+            $(if login-by == 'trial')
+                <h1>Welcome, <span class="user-highlight">Trial User</span></h1>
+            $(elif login-by != 'mac')
+                <h1>Hi, <span class="user-highlight">$(username)</span></h1>
+            $(endif)
+        </div>
+
+        <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+            <table>
+                <tr><td>IP Address</td><td>$(ip)</td></tr>
+                <tr><td>Upload / Download</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+                $(if session-time-left)
+                <tr><td>Connected / Left</td><td>$(uptime) / $(session-time-left)</td></tr>
+                $(else)
+                <tr><td>Connected Time</td><td>$(uptime)</td></tr>
+                $(endif)
+                
+                $(if blocked == 'yes')
+                <tr><td>Status</td><td><a href="$(link-advert)" target="hotspot_advert">Ad required</a></td></tr>
+                $(elif refresh-timeout)
+                <tr><td>Refresh In</td><td>$(refresh-timeout)</td></tr>
+                $(endif)
+            </table>
+
+            $(if login-by-mac != 'yes')
+                <input type="submit" value="Disconnect Session">
+            $(endif)
+        </form>
+    </div>
+
+    <div class="page-footer">
+        &copy; <span id="year"></span> <a href="https://thoughthubhq.com" target="_blank">ThoughtHub HQ</a>  | Founded by @ashikurrb
+    </div>
+</div>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
