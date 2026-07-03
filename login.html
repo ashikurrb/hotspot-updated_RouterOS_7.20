@@ -1,283 +1,356 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
+  <head>
+    <meta charset="utf-8" />
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Network - ThoughtHub HQ</title>
     <style>
-        :root {
-            --brand-accent: #ff0000; 
-            --bg-dark: #0a0a0b;
-            --card-bg: #161618;
-            --input-bg: #0d0d0f;
-            --text-main: #ffffff;
-            --text-muted: #888888;
-        }
+      :root {
+        --brand-accent: #ff0000;
+        --bg-dark: #0a0a0b;
+        --card-bg: #161618;
+        --input-bg: #0d0d0f;
+        --text-main: #ffffff;
+        --text-muted: #888888;
+      }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
 
-        body {
-            background-color: var(--bg-dark);
-            background: radial-gradient(circle at 85% 20%, #251010 0%, #0a0a0b 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+      body {
+        background-color: var(--bg-dark);
+        background: radial-gradient(
+          circle at 85% 20%,
+          #251010 0%,
+          #0a0a0b 100%
+        );
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
 
+      .container {
+        display: flex;
+        width: 100%;
+        max-width: 1100px;
+        flex: 1;
+        align-items: center;
+        justify-content: space-between;
+        gap: 60px;
+      }
+
+      .brand-side {
+        flex: 1;
+        max-width: 500px;
+      }
+
+      .logo-img {
+        width: 85px;
+        height: auto;
+        margin-bottom: 30px;
+        border-radius: 10%;
+        display: block;
+      }
+
+      .brand-side h1 {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 25px;
+      }
+
+      .brand-side h1 span {
+        color: var(--brand-accent);
+      }
+
+      .brand-side h3 {
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .brand-side p {
+        color: var(--text-muted);
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .login-side {
+        flex: 0 0 420px;
+      }
+
+      .login-card {
+        background: var(--card-bg);
+        padding: 27px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      }
+
+      .login-card h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+
+      .login-card .subtitle {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-bottom: 35px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .input-label {
+        display: block;
+        color: var(--text-main);
+        font-size: 14px;
+        margin-bottom: 10px;
+        font-weight: 500;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        height: 52px;
+        background: var(--input-bg);
+        border: 1px solid #2a2a2e;
+        border-radius: 8px;
+        padding: 0 16px 0 45px;
+        color: white;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s;
+        background-repeat: no-repeat;
+        background-position: 15px center;
+        background-size: 18px;
+      }
+
+      input[name="username"] {
+        background-image: url("img/user.svg");
+      }
+      input[name="password"] {
+        background-image: url("img/password.svg");
+      }
+
+      input:focus {
+        border-color: #444;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+        height: 56px;
+        background: var(--brand-accent);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 15px;
+        box-shadow: 0 4px 20px rgba(255, 0, 0, 0.25);
+        transition: all 0.2s ease;
+      }
+
+      input[type="submit"]:hover {
+        background: #e60000;
+        transform: translateY(-1px);
+      }
+
+      .trial-link {
+        display: block;
+        margin-top: 20px;
+        text-align: center;
+        color: var(--brand-accent);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .trial-link:hover {
+        text-decoration: underline;
+      }
+
+      .page-footer {
+        text-align: center;
+        width: 100%;
+        padding: 40px 0 20px 0;
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.8;
+      }
+
+      .page-footer a {
+        color: var(--text-main);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .page-footer a:hover {
+        color: var(--brand-accent);
+      }
+
+      @media (max-width: 900px) {
         .container {
-            display: flex;
-            width: 100%;
-            max-width: 1100px;
-            flex: 1;
-            align-items: center;
-            justify-content: space-between;
-            gap: 60px;
+          flex-direction: column;
+          text-align: center;
+          gap: 40px;
+          flex: none;
+          margin-top: 40px;
         }
-
         .brand-side {
-            flex: 1;
-            max-width: 500px;
+          max-width: 100%;
         }
-
         .logo-img {
-            width: 85px;
-            height: auto;
-            margin-bottom: 30px;
-            border-radius: 10%;
-            display: block;
+          margin: 0 auto 25px;
         }
-
         .brand-side h1 {
-            font-size: 48px;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 25px;
+          font-size: 36px;
         }
-
-        .brand-side h1 span {
-            color: var(--brand-accent);
-        }
-
-        .brand-side h3 {
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .brand-side p {
-            color: var(--text-muted);
-            font-size: 18px;
-            line-height: 1.6;
-        }
-
         .login-side {
-            flex: 0 0 420px;
+          width: 100%;
+          max-width: 440px;
         }
-
-        .login-card {
-            background: var(--card-bg);
-            padding: 27px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-        }
-
-        .login-card h2 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .login-card .subtitle {
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 35px;
-        }
-
         .input-group {
-            margin-bottom: 20px;
+          text-align: left;
         }
-
-        .input-label {
-            display: block;
-            color: var(--text-main);
-            font-size: 14px;
-            margin-bottom: 10px;
-            font-weight: 500;
-        }
-
-        input[type="text"], 
-        input[type="password"] {
-            width: 100%;
-            height: 52px;
-            background: var(--input-bg);
-            border: 1px solid #2a2a2e;
-            border-radius: 8px;
-            padding: 0 16px 0 45px;
-            color: white;
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.2s;
-            background-repeat: no-repeat;
-            background-position: 15px center;
-            background-size: 18px;
-        }
-
-        input[name="username"] { background-image: url('img/user.svg'); }
-        input[name="password"] { background-image: url('img/password.svg'); }
-
-        input:focus { border-color: #444; }
-
-        input[type="submit"] {
-            width: 100%;
-            height: 56px;
-            background: var(--brand-accent);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 15px;
-            box-shadow: 0 4px 20px rgba(255, 0, 0, 0.25);
-            transition: all 0.2s ease;
-        }
-
-        input[type="submit"]:hover {
-            background: #e60000;
-            transform: translateY(-1px);
-        }
-
-        .trial-link {
-            display: block;
-            margin-top: 20px;
-            text-align: center;
-            color: var(--brand-accent);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .trial-link:hover { text-decoration: underline; }
-
-        .page-footer {
-            text-align: center;
-            width: 100%;
-            padding: 40px 0 20px 0;
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.8;
-        }
-
-        .page-footer a {
-            color: var(--text-main);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .page-footer a:hover { color: var(--brand-accent); }
-
-        @media (max-width: 900px) {
-            .container {
-                flex-direction: column;
-                text-align: center;
-                gap: 40px;
-                flex: none;
-                margin-top: 40px;
-            }
-            .brand-side { max-width: 100%; }
-            .logo-img { margin: 0 auto 25px; }
-            .brand-side h1 { font-size: 36px; }
-            .login-side { width: 100%; max-width: 440px; }
-            .input-group { text-align: left; }
-        }
+      }
     </style>
-</head>
+  </head>
 
-<body>
+  <body>
+    $(if chap-id)
+    <form
+      name="sendin"
+      action="$(link-login-only)"
+      method="post"
+      style="display: none"
+    >
+      <input type="hidden" name="username" />
+      <input type="hidden" name="password" />
+      <input type="hidden" name="dst" value="$(link-orig)" />
+      <input type="hidden" name="popup" value="true" />
+    </form>
+    <script src="/md5.js"></script>
+    <script>
+      function doLogin() {
+        document.sendin.username.value = document.login.username.value;
+        document.sendin.password.value = hexMD5(
+          "$(chap-id)" + document.login.password.value + "$(chap-challenge)",
+        );
+        document.sendin.submit();
+        return false;
+      }
+    </script>
+    $(endif)
 
-$(if chap-id)
-<form name="sendin" action="$(link-login-only)" method="post" style="display:none">
-    <input type="hidden" name="username" />
-    <input type="hidden" name="password" />
-    <input type="hidden" name="dst" value="$(link-orig)" />
-    <input type="hidden" name="popup" value="true" />
-</form>
-<script src="/md5.js"></script>
-<script>
-function doLogin() {
-    document.sendin.username.value = document.login.username.value;
-    document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
-    document.sendin.submit();
-    return false;
-}
-</script>
-$(endif)
+    <div class="container">
+      <div class="brand-side">
+        <img src="img/th-logo.png" class="logo-img" alt="ThoughtHub" />
+        <h1>
+          Welcome to <br />
+          <span style="color: #e7eacd"> ThoughtHub</span> <span>HQ</span>
+        </h1>
+        <h3>Where Thoughts Take Shape...</h3>
+        <p class="desc">
+          Innovative solution for Web and Mobile Apps, Creative Design, Notion
+          Workspace setup and IT & Network consultancy
+        </p>
+        <h3 style="font-style: italic; font-size: 25px; margin-top: 20px">
+          We don't just build, We CRAFT
+        </h3>
+      </div>
 
-<div class="container">
-    <div class="brand-side">
-        <img src="img/th-logo.png" class="logo-img" alt="ThoughtHub">
-        <h1>Welcome to <br>ThoughtHub <span>HQ</span></h1>
-        <h3>Where Thoughts Take Shape..</h3>
-        <p class="desc">Innovative solution for Web and Mobile Apps, Creative Design, Notion Workspace setup and IT & Network consultancy</p>
-    </div>
-
-    <div class="login-side">
+      <div class="login-side">
         <div class="login-card">
-            <h2>Sign in</h2>
-            <p class="subtitle">Enter your credentials to access your account</p>
+          <h2>Sign in</h2>
+          <p class="subtitle">Enter your credentials to access your account</p>
 
-            <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
-                <input type="hidden" name="dst" value="$(link-orig)" />
-                <input type="hidden" name="popup" value="true" />
-
-                $(if error)
-                <div style="color: #ff4d4d; font-size: 13px; margin-bottom: 20px; text-align: center; background: rgba(255, 77, 77, 0.1); padding: 10px; border-radius: 8px;">
-                    $(error)
-                </div>
-                $(endif)
-
-                <div class="input-group">
-                    <label class="input-label">Username</label>
-                    <input name="username" type="text" value="$(username)" placeholder="Username" required autocomplete="off" />
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Password</label>
-                    <input name="password" type="password" placeholder="Password" required />
-                </div>
-
-                <input type="submit" value="Sign In" />
-            </form>
-
-            $(if trial == 'yes')
-            <a class="trial-link" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">
-                Free trial available, click here.
-            </a>
+          <form
+            name="login"
+            action="$(link-login-only)"
+            method="post"
+            $(if
+            chap-id)
+            onSubmit="return doLogin()"
             $(endif)
+          >
+            <input type="hidden" name="dst" value="$(link-orig)" />
+            <input type="hidden" name="popup" value="true" />
+
+            $(if error)
+            <div
+              style="
+                color: #ff4d4d;
+                font-size: 13px;
+                margin-bottom: 20px;
+                text-align: center;
+                background: rgba(255, 77, 77, 0.1);
+                padding: 10px;
+                border-radius: 8px;
+              "
+            >
+              $(error)
+            </div>
+            $(endif)
+
+            <div class="input-group">
+              <label class="input-label">Username</label>
+              <input
+                name="username"
+                type="text"
+                value="$(username)"
+                placeholder="Username"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Password</label>
+              <input
+                name="password"
+                type="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+
+            <input type="submit" value="Sign In" />
+          </form>
+
+          $(if trial == 'yes')
+          <a
+            class="trial-link"
+            href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"
+          >
+            Free trial available, click here.
+          </a>
+          $(endif)
         </div>
+      </div>
     </div>
-</div>
-
-<div class="page-footer">
-    &copy; <span id="year"></span> <a href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> | Founded by @ashikurrb
-    <br>
-    Mobile: +8801518903860
+    <div class="page-footer">
+      &copy; <span id="year"></span>
+      <a href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> |
+      Founded by @ashikurrb
+      <br />
+      Mobile: +8801518903860
     </div>
 
-<script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
-</body>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>
