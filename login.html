@@ -5,7 +5,7 @@
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Network - ThoughtHub HQ</title>
+    <title>Network - ThoughtHub</title>
     <style>
       :root {
         --brand-accent: #ff0000;
@@ -168,14 +168,21 @@
         transform: translateY(-1px);
       }
 
-      .trial-link {
-        display: block;
+      .trial-text {
+        display: flex;
         margin-top: 20px;
         text-align: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .trial-link {
         color: var(--brand-accent);
         text-decoration: none;
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 550;
       }
 
       .trial-link:hover {
@@ -328,22 +335,24 @@
           </form>
 
           $(if trial == 'yes')
+          <span class="trial-text">Free trial available,&nbsp; 
           <a
             class="trial-link"
             href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"
           >
-            Free trial available, click here.
+           click here
           </a>
+        </span>
           $(endif)
         </div>
       </div>
     </div>
     <div class="page-footer">
       &copy; <span id="year"></span>
-      <a href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> |
-      Founded by @ashikurrb
+      <a href="https://thoughthubhq.com" target="_blank" style="font-weight: 550; color:#e6e9cc">ThoughtHub</a> |
+      Founded by <a href="https://linkedin.com/in/ashikurrb" target="_blank">@ashikurrb</a>
       <br />
-      Mobile: +8801518903860
+      Mobile: <a href="tel:+8801518903860">+880 1518-903860</a>
     </div>
 
     <script>
