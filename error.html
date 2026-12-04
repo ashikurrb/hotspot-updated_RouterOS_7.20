@@ -8,106 +8,298 @@
     <title>Internet Hotspot - Error</title>
     <style>
         :root {
-            --bg-color: #f4f7f9;
-            --card-bg: #ffffff;
-            --text-main: #333333;
-            --text-muted: #666666;
-            --error-color: #dc3545;
-            --error-hover: #c82333;
-            --btn-text: #ffffff;
+            --cream: #e7eacd;
+            --gold: #775d14;
+            --bg: #09090b;
+            --card: rgba(24, 24, 27, 0.7);
+            --border: #27272a;
+            --muted: #71717a;
+            --dim: #52525b;
+            --white: #ffffff;
+            --green: #4ade80;
         }
 
-        /* Support for Dark Mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #1a1a1a;
-                --card-bg: #2d2d2d;
-                --text-main: #eeeeee;
-                --text-muted: #aaaaaa;
-                --error-color: #e74c3c;
-                --error-hover: #ff5c5c;
-                --btn-text: #ffffff;
-            }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
+            background: var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            border-top: 4px solid var(--cream);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .brand-header {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
-            text-align: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .brand-name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            color: var(--cream);
+        }
+
+        .brand-name span {
+            font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #b89a45;
+            margin-left: 4px;
         }
 
         .card {
-            background: var(--card-bg);
-            padding: 2.5rem 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
-            width: 90%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px 28px;
+            box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.6);
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .badge i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        .welcome-msg {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .welcome-msg h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+        }
+
+        .welcome-msg .user-highlight {
+            color: var(--cream);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 26px;
+        }
+
+        tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        td {
+            padding: 13px 0;
+            font-size: 14px;
+        }
+
+        td:first-child {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        td:last-child {
+            text-align: right;
+            color: var(--white);
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            height: 46px;
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+        }
+
+        input[type="submit"]:hover {
+            background: var(--cream);
+            border-color: var(--cream);
+            color: #000;
+        }
+
+        .page-footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .page-footer a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .page-footer a.hl {
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .page-footer a:hover {
+            color: var(--cream);
+        }
+
+        .center { text-align: center; }
+
+        .card h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 26px;
+            word-wrap: break-word;
+        }
+
+        .btn,
+        input[type="submit"].primary {
+            display: block;
+            width: 100%;
+            height: 46px;
+            line-height: 46px;
+            background: var(--cream);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn:hover,
+        input[type="submit"].primary:hover {
+            background: #f2f4e0;
+            color: #000;
+            transform: translateY(-1px);
+        }
+
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 3px solid var(--border);
+            border-left-color: var(--cream);
+            border-radius: 50%;
+            display: block;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
         .icon-circle {
-            width: 50px;
-            height: 50px;
-            border: 2px solid var(--error-color);
+            width: 48px;
+            height: 48px;
+            border: 2px solid #f87171;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 1.5rem;
-            color: var(--error-color);
-            font-size: 1.5rem;
-            font-weight: bold;
+            margin: 0 auto 20px;
+            color: #f87171;
+            font-size: 22px;
+            font-weight: 700;
         }
 
-        h1 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
+        .badge.off i {
+            background: var(--dim);
+            box-shadow: none;
         }
 
-        .error-msg {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin-bottom: 2rem;
-            word-wrap: break-word;
-        }
-
-        /* Red Button Style */
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.75rem;
-            background-color: var(--error-color);
-            color: var(--btn-text);
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
-
-        .btn:hover {
-            background-color: var(--error-hover);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
+        a { color: var(--cream); text-decoration: none; }
     </style>
 </head>
 
 <body>
-    <div class="card">
+
+<div class="container">
+    <div class="brand-header">
+        <img src="img/th-logo.png" class="logo-img" alt="ThoughtHub">
+        <div class="brand-name">ThoughtHub<span>HQ</span></div>
+    </div>
+
+    <div class="card center">
         <div class="icon-circle">!</div>
         <h1>Connection Error</h1>
-        <p class="error-msg">$(error)</p>
-        
+        <p class="subtitle">$(error)</p>
         <a href="$(link-login)" class="btn">Return to Login</a>
     </div>
+
+    <div class="page-footer">
+        &copy; <span id="year"></span>
+        <a class="hl" href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> |
+        Founded by <a class="hl" href="https://linkedin.com/in/ashikurrb" target="_blank">@ashikurrb</a>
+        <br />
+        Mobile: <a href="tel:+8801518903860">+880 1518-903860</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
