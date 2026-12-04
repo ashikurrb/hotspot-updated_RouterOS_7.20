@@ -43,8 +43,11 @@
 
         /* Left brand panel */
         .brand-side {
-            flex: 1;
+            flex: 0 0 50%;
+            min-width: 0;
             background: var(--cream);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.1) 0.8px, transparent 0.8px);
+            background-size: 10px 10px;
             color: #000;
             display: flex;
             flex-direction: column;
@@ -71,7 +74,7 @@
         }
 
         .brand-side h1 {
-            font-size: 52px;
+            font-size: 60px;
             font-weight: 700;
             line-height: 1;
             letter-spacing: -1.2px;
@@ -97,7 +100,7 @@
         }
 
         .tagline {
-            font-size: 18px;
+            font-size: 20px;
             font-weight: 600;
             letter-spacing: -0.45px;
             color: rgba(0, 0, 0, 0.8);
@@ -105,11 +108,26 @@
         }
 
         .desc {
-            max-width: 440px;
-            font-size: 14px;
+            max-width: 480px;
+            font-size: 16px;
             font-weight: 500;
             line-height: 1.65;
             color: rgba(0, 0, 0, 0.6);
+        }
+
+        .craft {
+            margin-top: 28px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #000;
+        }
+
+        .craft span {
+            color: var(--gold);
+            font-family: inherit;
         }
 
         .keywords {
@@ -119,7 +137,7 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -135,7 +153,8 @@
 
         /* Right login side */
         .login-side {
-            flex: 1;
+            flex: 0 0 50%;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -145,23 +164,23 @@
 
         .login-card {
             width: 100%;
-            max-width: 400px;
+            max-width: 440px;
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 36px 28px;
+            padding: 40px 32px;
             box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.6);
         }
 
         .login-card h2 {
-            font-size: 30px;
+            font-size: 34px;
             font-weight: 700;
             letter-spacing: -0.75px;
         }
 
         .subtitle {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 500;
             margin: 6px 0 30px;
         }
@@ -173,7 +192,7 @@
         .input-label {
             display: block;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.8px;
             text-transform: uppercase;
@@ -183,18 +202,18 @@
         input[type="text"],
         input[type="password"] {
             width: 100%;
-            height: 46px;
+            height: 50px;
             background-color: var(--input-bg);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 0 14px 0 40px;
+            padding: 0 14px 0 44px;
             color: var(--white);
-            font-size: 14px;
+            font-size: 15px;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
             background-repeat: no-repeat;
             background-position: 14px center;
-            background-size: 14px;
+            background-size: 16px;
         }
 
         input::placeholder {
@@ -217,13 +236,13 @@
 
         input[type="submit"] {
             width: 100%;
-            height: 46px;
+            height: 50px;
             margin-top: 10px;
             background: var(--cream);
             color: #000;
             border: none;
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
@@ -238,7 +257,7 @@
 
         .error-box {
             color: #fca5a5;
-            font-size: 13px;
+            font-size: 14px;
             text-align: center;
             background: rgba(239, 68, 68, 0.08);
             border: 1px solid rgba(239, 68, 68, 0.2);
@@ -252,7 +271,7 @@
             margin-top: 20px;
             text-align: center;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
         }
 
@@ -269,7 +288,7 @@
         .page-footer {
             margin-top: 28px;
             text-align: center;
-            font-size: 13px;
+            font-size: 14px;
             color: var(--muted);
             line-height: 1.8;
         }
@@ -314,11 +333,16 @@
                 font-size: 16px;
                 margin-bottom: 0;
             }
+            .craft {
+                margin-top: 14px;
+                font-size: 20px;
+            }
             .desc,
             .keywords {
                 display: none;
             }
             .login-side {
+                flex: none;
                 padding: 32px 20px;
             }
         }
@@ -361,11 +385,12 @@
                 <span class="hq">HQ</span>
             </h1>
             <div class="rule"></div>
-            <p class="tagline">Where Thoughts Take Shape</p>
+            <p class="tagline">Where Thoughts Take Shape...</p>
             <p class="desc">
                 Innovative solutions for Web &amp; Mobile Development, Creative &amp;
                 UI/UX Design, Notion Workspace setup, and IT &amp; Network Consultancy.
             </p>
+            <h3 class="craft">We don't just build, We <span>CRAFT.</span></h3>
             <div class="keywords">
                 <span>Design</span><i></i><span>Strategy</span><i></i><span>Development</span>
             </div>
