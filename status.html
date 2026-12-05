@@ -38,7 +38,6 @@
             align-items: center;
             justify-content: center;
             padding: 24px 20px;
-            border-top: 4px solid var(--cream);
             -webkit-font-smoothing: antialiased;
         }
 
@@ -83,26 +82,6 @@
             padding: 40px 32px;
             box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.6);
             margin-bottom: 28px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 10px;
-        }
-
-        .badge i {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 8px var(--green);
         }
 
         .welcome-msg {
@@ -228,7 +207,6 @@
 
     <div class="status-card">
         <div class="welcome-msg">
-            <div class="badge"><i></i>Connected</div>
             $(if login-by == 'trial')
                 <h1>Welcome, <span class="user-highlight">Trial User</span></h1>
             $(elif login-by != 'mac')

@@ -35,7 +35,6 @@
             align-items: center;
             justify-content: center;
             padding: 24px 20px;
-            border-top: 4px solid var(--cream);
             -webkit-font-smoothing: antialiased;
         }
 
@@ -84,26 +83,6 @@
 
         .card-header{
             text-align: center;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 10px;
-        }
-
-        .badge i {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 8px var(--green);
         }
 
         .welcome-msg {
@@ -268,11 +247,6 @@
             font-weight: 700;
         }
 
-        .badge.off i {
-            background: var(--dim);
-            box-shadow: none;
-        }
-
         a { color: var(--cream); text-decoration: none; }
     </style>
 
@@ -296,7 +270,6 @@
 
     <div class="card">
        <div class="card-header">
-         <div class="badge off"><i></i>Disconnected</div>
         <h1>Session Ended</h1>
         <p class="subtitle">You have been logged out successfully.</p>
        </div>
