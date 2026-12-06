@@ -11,19 +11,19 @@
             --cream: #e7eacd;
             --gold: #775d14;
             --bg: #09090b;
-            --card: rgba(24, 24, 27, 0.7);
+            --surface: #121215;
             --border: #27272a;
-            --input-bg: rgba(9, 9, 11, 0.5);
-            --muted: #71717a;
+            --border-hover: #3f3f46;
+            --text-main: #fafafa;
+            --muted: #8e8e93;
             --dim: #52525b;
-            --white: #ffffff;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         html, body {
@@ -32,7 +32,7 @@
 
         body {
             background: var(--bg);
-            color: var(--white);
+            color: var(--text-main);
             -webkit-font-smoothing: antialiased;
         }
 
@@ -156,65 +156,62 @@
         .login-side {
             flex: 0 0 50%;
             min-width: 0;
+            position: relative;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 48px 32px;
         }
 
         .login-card {
             width: 100%;
-            max-width: 440px;
-            margin-top: 115px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 32px;
-            box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.6);
+            max-width: 380px;
         }
 
         .login-card h2 {
-            font-size: 34px;
-            font-weight: 700;
-            letter-spacing: -0.75px;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.8px;
+            color: var(--text-main);
         }
 
         .subtitle {
             color: var(--muted);
-            font-size: 15px;
-            font-weight: 500;
-            margin: 6px 0 22px;
+            font-size: 14.5px;
+            line-height: 1.5;
+            margin: 8px 0 32px;
         }
 
         .input-group {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .input-label {
             display: block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #e5e5e9;
+            margin-bottom: 8px;
             text-transform: uppercase;
-            margin: 0 0 10px 2px;
+            font-weight: 600;
         }
 
         input[type="text"],
         input[type="password"] {
             width: 100%;
-            height: 50px;
-            background-color: var(--input-bg);
+            height: 46px;
+            background-color: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0 14px 0 44px;
-            color: var(--white);
-            font-size: 15px;
+            border-radius: 8px;
+            padding: 0 14px 0 42px;
+            color: var(--text-main);
+            font-size: 14.5px;
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
             background-repeat: no-repeat;
             background-position: 14px center;
-            background-size: 16px;
+            background-size: 15px;
         }
 
         input::placeholder {
@@ -229,75 +226,94 @@
             background-image: url("img/password.svg");
         }
 
+        input[type="text"]:hover,
+        input[type="password"]:hover {
+            border-color: var(--border-hover);
+        }
+
         input[type="text"]:focus,
         input[type="password"]:focus {
-            border-color: #52525b;
-            box-shadow: 0 0 0 3px rgba(231, 234, 205, 0.08);
+            background-color: #16161a;
+            border-color: var(--cream);
+            box-shadow: 0 0 0 3px rgba(231, 234, 205, 0.1);
         }
 
         input[type="submit"] {
             width: 100%;
-            height: 50px;
-            margin-top: 10px;
+            height: 46px;
+            margin-top: 8px;
             background: var(--cream);
-            color: #000;
+            color: #09090b;
             border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 800;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 600;
+            letter-spacing: -0.1px;
             cursor: pointer;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-            transition: background 0.2s, transform 0.2s;
+            transition: background-color 0.18s ease, transform 0.15s ease;
             -webkit-appearance: none;
         }
 
         input[type="submit"]:hover {
-            background: #f2f4e0;
-            transform: translateY(-1px);
+            background: #f1f3de;
+        }
+
+        input[type="submit"]:active {
+            transform: scale(0.99);
         }
 
         .error-box {
             color: #fca5a5;
-            font-size: 14px;
-            text-align: center;
+            font-size: 13.5px;
+            line-height: 1.4;
             background: rgba(239, 68, 68, 0.08);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            padding: 10px;
-            border-radius: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.22);
+            padding: 11px 14px;
+            border-radius: 8px;
             margin-bottom: 22px;
         }
 
-        .trial-text {
-            display: block;
-            margin-top: 20px;
+        .trial-wrap {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
             text-align: center;
+        }
+
+        .trial-text {
             color: var(--muted);
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 13.5px;
         }
 
         .trial-link {
             color: var(--cream);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
+            margin-left: 4px;
+            border-bottom: 1px solid rgba(231, 234, 205, 0.35);
+            padding-bottom: 1px;
+            transition: border-color 0.18s ease;
         }
 
         .trial-link:hover {
-            text-decoration: underline;
+            border-color: var(--cream);
         }
 
         .page-footer {
-            margin-top: 18px;
+            position: absolute;
+            bottom: 36px;
+            left: 24px;
+            right: 24px;
             text-align: center;
-            font-size: 14px;
-            color: var(--muted);
+            font-size: 12.5px;
+            color: var(--dim);
             line-height: 1.7;
         }
 
         .page-footer a {
             color: var(--muted);
             text-decoration: none;
-            transition: color 0.2s;
+            transition: color 0.18s ease;
         }
 
         .page-footer a.hl {
@@ -307,6 +323,7 @@
 
         .page-footer a:hover {
             color: var(--cream);
+            font-weight: 1000;
         }
 
         @media (max-width: 900px) {
@@ -315,9 +332,11 @@
                 background-color: var(--cream);
                 background-image: radial-gradient(rgba(0, 0, 0, 0.1) 0.8px, transparent 0.8px);
                 background-size: 10px 10px;
+                -webkit-tap-highlight-color: transparent;
             }
             .layout {
                 flex-direction: column;
+                min-height: 100dvh;
                 height: auto;
                 overflow: visible;
             }
@@ -326,17 +345,17 @@
                 align-items: center;
                 text-align: center;
                 background: transparent;
-                padding: 40px 24px 28px;
+                padding: 28px 20px 22px;
             }
             .logo-tile {
-                width: 64px;
-                height: 64px;
-                padding: 9px;
-                border-radius: 18px;
-                margin-bottom: 18px;
+                width: 58px;
+                height: 58px;
+                padding: 8px;
+                border-radius: 16px;
+                margin-bottom: 14px;
             }
             .brand-side h1 {
-                font-size: 34px;
+                font-size: 32px;
                 letter-spacing: -1px;
             }
             .brand-side h1 br {
@@ -346,47 +365,68 @@
                 margin: 0;
             }
             .rule {
-                width: 36px;
-                margin: 14px auto;
+                width: 32px;
+                margin: 12px auto;
             }
             .tagline {
-                font-size: 15px;
+                font-size: 14.5px;
                 margin-bottom: 0;
             }
             .craft {
-                margin-top: 10px;
-                font-size: 19px;
+                margin-top: 8px;
+                font-size: 18px;
             }
             .desc,
             .keywords {
                 display: none;
             }
             .login-side {
-                flex: none;
+                flex: 1;
                 justify-content: flex-start;
-                padding: 0 16px 28px;
+                padding: 0 16px calc(24px + env(safe-area-inset-bottom));
             }
             .login-card {
-                position: relative;
-                margin-top: 0;
-                background: #141416;
-                border-radius: 22px;
-                padding: 30px 22px 26px;
-                box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.45);
+                max-width: 420px;
+                background: #1c1b17;
+                border: 1px solid #323026;
+                border-radius: 18px;
+                padding: 26px 20px;
+                box-shadow: 0 20px 40px -15px rgba(28, 27, 23, 0.35);
             }
             .login-card h2 {
-                font-size: 28px;
+                font-size: 25px;
             }
             .subtitle {
                 font-size: 14px;
-                margin-bottom: 26px;
+                margin-bottom: 22px;
+            }
+            input[type="text"],
+            input[type="password"] {
+                height: 48px;
+                font-size: 16px;
+                background-color: #141310;
+                border-color: #323026;
+            }
+            input[type="text"]:focus,
+            input[type="password"]:focus {
+                background-color: #181713;
+            }
+            input[type="submit"] {
+                height: 48px;
+                font-size: 15px;
+            }
+            .trial-wrap {
+                border-top-color: #323026;
             }
             .page-footer {
-                font-size: 13px;
+                position: static;
+                margin-top: auto;
+                padding-top: 22px;
+                font-size: 12px;
                 color: rgba(0, 0, 0, 0.55);
             }
             .page-footer a {
-                color: rgba(0, 0, 0, 0.6);
+                color: rgba(0, 0, 0, 0.65);
             }
             .page-footer a.hl {
                 color: #000;
@@ -448,7 +488,7 @@
         <div class="login-side">
             <div class="login-card">
                 <h2>Sign In</h2>
-                <p class="subtitle">Welcome back. Please enter your details.</p>
+                <p class="subtitle">Enter your credentials to connect to the network.</p>
 
                 <form
                   name="login"
@@ -464,20 +504,24 @@
                     $(endif)
 
                     <div class="input-group">
-                        <label class="input-label">Username</label>
+                        <label class="input-label" for="username">Username</label>
                         <input
+                          id="username"
                           name="username"
                           type="text"
                           value="$(username)"
-                          placeholder="Username"
+                          placeholder="Enter username"
                           required
                           autocomplete="off"
+                          autocapitalize="none"
+                          autocorrect="off"
                         />
                     </div>
 
                     <div class="input-group">
-                        <label class="input-label">Password</label>
+                        <label class="input-label" for="password">Password</label>
                         <input
+                          id="password"
                           name="password"
                           type="password"
                           placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
@@ -489,16 +533,18 @@
                 </form>
 
                 $(if trial == 'yes')
-                <span class="trial-text">Free trial available,&nbsp;<a class="trial-link" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">click here</a></span>
+                <div class="trial-wrap">
+                    <span class="trial-text">Need temporary access?<a class="trial-link" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">Start free trial</a></span>
+                </div>
                 $(endif)
             </div>
 
             <div class="page-footer">
                 &copy; <span id="year"></span>
-                <a class="hl" href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> |
+                <a class="hl" href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> &middot;
                 Founded by <a class="hl" href="https://linkedin.com/in/ashikurrb" target="_blank">@ashikurrb</a>
                 <br />
-                Mobile: <a href="tel:+8801518903860">+880 1518-903860</a>
+                Support: <a href="tel:+8801518903860">+880 1518-903860</a>
             </div>
         </div>
     </div>
