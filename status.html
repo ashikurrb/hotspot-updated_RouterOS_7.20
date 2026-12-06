@@ -216,12 +216,13 @@
 
         <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
             <table>
-                <tr><td>IP Address</td><td>$(ip)</td></tr>
+                <tr><td>IP</td><td>$(ip)</td></tr>
+                <tr><td>MAC</td><td>$(mac)</td></tr>
                 <tr><td>Upload / Download</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
                 $(if session-time-left)
                 <tr><td>Connected / Left</td><td>$(uptime) / $(session-time-left)</td></tr>
                 $(else)
-                <tr><td>Connected Time</td><td>$(uptime)</td></tr>
+                <tr><td>Connected</td><td>$(uptime)</td></tr>
                 $(endif)
 
                 $(if blocked == 'yes')
