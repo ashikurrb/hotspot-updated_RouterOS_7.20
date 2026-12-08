@@ -41,15 +41,10 @@
             display: flex;
             max-width: 1440px;
             margin: 0 auto;
-            padding: 0 32px;
-            height: 100vh;
+            padding: 0 64px;
+            height: 95vh;
             overflow: hidden;
-        }
-
-        @media (min-width: 1504px) {
-            .layout {
-                padding: 0;
-            }
+            position: relative;
         }
 
         /* Left brand panel */
@@ -141,7 +136,7 @@
         .keywords {
             position: absolute;
             left: 0;
-            bottom: 36px;
+            bottom: 100px;
             display: flex;
             align-items: center;
             gap: 14px;
@@ -150,6 +145,10 @@
             letter-spacing: 3px;
             text-transform: uppercase;
             color: rgba(0, 0, 0, 0.4);
+        }
+
+        .keywords-bottom {
+          display: none;
         }
 
         .keywords i {
@@ -166,7 +165,7 @@
             position: relative;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
             padding: 48px 0 48px 24px;
         }
@@ -312,14 +311,15 @@
 
         .page-footer {
             position: absolute;
-            bottom: 36px;
-            left: 24px;
-            right: 0;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
             text-align: center;
             font-size: 12px;
             font-weight: 600;
             color: rgba(0, 0, 0, 0.6);
             line-height: 1.7;
+            white-space: nowrap;
         }
 
         .page-footer a {
@@ -393,8 +393,28 @@
             .keywords {
                 display: none;
             }
+            .keywords-bottom {
+                margin-top: -20px;
+                margin-bottom: 12px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                gap: 14px;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: rgba(0, 0, 0, 0.4);
+            }
+            .keywords-bottom i {
+                width: 22px;
+                height: 2px;
+                background: rgba(0, 0, 0, 0.2);
+            }
             .login-side {
                 flex: 1;
+                align-items: center;
                 justify-content: flex-start;
                 padding: 0 16px calc(24px + env(safe-area-inset-bottom));
             }
@@ -422,8 +442,11 @@
             }
             .page-footer {
                 position: static;
+                left: auto;
+                transform: none;
+                white-space: normal;
                 margin-top: auto;
-                padding-top: 24px;
+                padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
             }
         }
     </style>
@@ -529,14 +552,17 @@
                 </div>
                 $(endif)
             </div>
+        </div>
 
-            <div class="page-footer">
-                &copy; <span id="year"></span>
-                <a class="hl" href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> &middot;
-                Founded by <a class="hl" href="https://linkedin.com/in/ashikurrb" target="_blank">@ashikurrb</a>
-                <br />
-                Support: <a href="tel:+8801518903860">+880 1518-903860</a>
+        <div class="page-footer">
+               <div class="keywords-bottom">
+                <span>Design</span><i></i><span>Strategy</span><i></i><span>Development</span>
             </div>
+            &copy; <span id="year"></span>
+            <a class="hl" href="https://thoughthubhq.com" target="_blank">ThoughtHub</a> &middot;
+            Founded by <a class="hl" href="https://linkedin.com/in/ashikurrb" target="_blank">@ashikurrb</a>
+            <br />
+            Support: <a href="tel:+8801518903860">+880 1518-903860</a>
         </div>
     </div>
 
