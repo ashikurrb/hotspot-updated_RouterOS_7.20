@@ -515,7 +515,21 @@
                     <input type="hidden" name="popup" value="true" />
 
                     $(if error)
-                    <div class="error-box">$(error)</div>
+                    <div id="error-msg" class="error-box">$(error)</div>
+                    <script>
+                        (function () {
+                        var el = document.getElementById('error-msg');
+                        if (!el) return;
+                        var msg = el.textContent.trim().toLowerCase();
+
+                        if (msg.indexOf('no valid profile') !== -1) {
+                            el.textContent = 'Your package has expired. Please renew to continue.';
+                        }
+                        if (msg.indexOf('simultaneous user session limit reached') !== -1) {
+                            el.textContent = 'No more devices allowed. Upgrade your plan or log out from another device.';
+                        }
+                        })();
+                    </script>
                     $(endif)
 
                     <div class="input-group">
